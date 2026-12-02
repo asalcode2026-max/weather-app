@@ -1,0 +1,95 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+.container {
+    width: 100%;
+    min-height: 100vh;
+    background: linear-gradient(180deg, #1387AE, #3CC8E9);
+    padding: 30px 60px;
+}
+
+@font-face {
+    font-family: vazirmatn;
+    src: url(../fonts/Vazirmatn[wght].woff2);
+}
+
+body {
+    font-family: vazirmatn;
+    min-height: 100vh;
+}
+
+header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.date {
+    color: white;
+    font-size: 15px;
+}
+
+.location {
+    position: relative;
+    color: white;
+}
+
+.location input {
+    font-family: inherit;
+    padding: 8px 40px 8px 15px;
+    border: 1px solid white;
+    background-color: transparent;
+    border-radius: 20px;
+    color: white;
+    width: 400px;
+}
+
+.location input::placeholder {
+    color: white;
+}
+
+.location input:focus {
+    outline: none;
+}
+
+.location svg {
+    position: absolute;
+    right: 12px;
+    top: 6px;
+}
+
+.current-weather {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    margin-top: 120px;
+    margin-right: 100px;
+}
+
+.weather-icon img {
+    width: 250px;
+}
+
+.temperature {
+    color: white;
+    text-align: center;
+    margin-right: 70px;
+}
+
+.temperature h1 {
+    font-size: 41px;
+}
+.temperature p{
+    font-size: 20px;
+    font-weight: 500;
+}
+.temperature-rang{
+    margin-top: 16px;
+    margin-right: 30px;
+    display: flex;
+    gap: 35px;
+    color: white;
+}
