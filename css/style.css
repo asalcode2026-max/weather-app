@@ -55,7 +55,7 @@ header {
     outline: none;
 }
 
-.location svg {
+.location >svg {
     position: absolute;
     right: 12px;
     top: 6px;
@@ -67,6 +67,7 @@ header {
     align-items: flex-start;
     margin-top: 120px;
     margin-right: 100px;
+    margin-bottom: 200px;
 }
 
 .weather-icon img {
@@ -92,4 +93,76 @@ header {
     display: flex;
     gap: 35px;
     color: white;
+}
+
+.container-weather{
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+#forecast-list{
+    display: flex;
+    width: 900px;
+    flex-direction: column;
+    align-items: center;
+    color: white;
+    gap: 30px;
+    padding: 15px 35px;
+    background-color:#ffffff14;
+    border-radius: 16px;
+}
+
+.forecast-row{
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    width: 100%;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.126);
+    padding-bottom: 15px;
+    gap: 20px;
+}
+.forecast-row img{
+    width: 40px;
+}
+
+.forecast-row div{
+    display: flex;
+    gap: 6px;
+    white-space: nowrap;
+}
+.predict-days{
+    width: 100%;
+}
+.predict-days svg{
+    width: 50px;
+    margin-bottom: -6px;
+}
+
+#city-list{
+    display: none;
+    position: absolute;
+    top: 100%;
+    right: 0;
+    color: black;
+    background-color: white;
+    width: 100%;
+    border-radius: 16px;
+}
+#city-list ul{
+    list-style: none;
+}
+
+#city-list li{
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 12px;
+    cursor: pointer;
+}
+
+#city-list li svg{
+    width: 20px;
+    color: #10a4b8;
 }
