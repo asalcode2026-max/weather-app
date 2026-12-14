@@ -5,10 +5,19 @@
 }
 
 .container {
+    position: relative;
     width: 100%;
     min-height: 100vh;
     background: linear-gradient(180deg, #1387AE, #3CC8E9);
     padding: 30px 60px;
+}
+.container.menu-open::after{
+    content: "";
+    position: absolute;
+    inset: 0;
+    background-color: rgb(0, 0, 0,  0.3);
+    pointer-events: none;
+    z-index: 5;
 }
 
 @font-face {
@@ -35,6 +44,7 @@ header {
 .location {
     position: relative;
     color: white;
+    z-index: 7;
 }
 
 .location input {
@@ -100,10 +110,15 @@ header {
     justify-content: space-between;
     align-items: center;
 }
-
+.forecast-container{
+    width: 900px;
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+}
 #forecast-list{
     display: flex;
-    width: 900px;
+    width: 100%;
     flex-direction: column;
     align-items: center;
     color: white;
@@ -112,14 +127,16 @@ header {
     background-color:#ffffff14;
     border-radius: 16px;
 }
-
+.predict-days{
+    color: white;
+}
 .forecast-row{
     display: flex;
     align-items: center;
     justify-content: space-between;
     gap: 12px;
     width: 100%;
-    border-bottom: 1px solid rgba(255, 255, 255, 0.126);
+    border-bottom: 1px solid #ffffff20;
     padding-bottom: 15px;
     gap: 20px;
 }
@@ -132,9 +149,7 @@ header {
     gap: 6px;
     white-space: nowrap;
 }
-.predict-days{
-    width: 100%;
-}
+
 .predict-days svg{
     width: 50px;
     margin-bottom: -6px;
@@ -158,11 +173,15 @@ header {
     display: flex;
     align-items: center;
     gap: 10px;
-    padding: 12px;
+    padding: 10px;
     cursor: pointer;
+    border-bottom: 1px solid #d7d5d59a;
 }
 
 #city-list li svg{
     width: 20px;
-    color: #10a4b8;
+    color: #0e8e9f;
+}
+#city-list li:hover{
+    background-color: #1387ae29;
 }
