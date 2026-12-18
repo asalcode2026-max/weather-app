@@ -23,7 +23,11 @@ const maxTemperatureElement =
 const minTemperatureElement =
     document.querySelector("#min-temperature");
 
+const currentWeatherIcon =
+    document.querySelector("#current-weather-icon");
 
+    const loadingSpinner =
+    document.querySelector("#loading-spinner");
 
 
 function displayWeather(weather) {
@@ -122,13 +126,122 @@ const forecastList =
 const citiesWeather = {
     tehran: {
         name: "تهران",
+        latitude: 35.6892,
+        longitude: 51.3890,
         forecast: tehranForecast
     },
     shiraz: {
         name: "شیراز",
+        latitude: 29.5918,
+        longitude: 52.5837,
         forecast: shirazForecast
     },
+    shirvan: {
+        name: "شیروان",
+        latitude: 37.39669,
+        longitude: 57.92952,
+    },
+    shirgah: {
+        name: "شیرگاه",
+        latitude: 36.30167,
+        longitude: 52.88194,
+    },
+    shirod: {
+        name: "شیرود",
+        latitude: 36.84500,
+        longitude: 50.78944,
+    }
+};
+
+function getWeatherUrl(city) {
+    const url =
+        `https://api.open-meteo.com/v1/forecast?latitude=${city.latitude}&longitude=${city.longitude}&current=temperature_2m,weather_code&daily=weather_code,temperature_2m_max,temperature_2m_min&forecast_days=7&timezone=auto`
+
+    return url;
 }
+
+const weatherDescriptions = {
+    0: "آسمان صاف",
+    1: "عمدتاً صاف",
+    2: "نیمه ابری",
+    3: "ابری",
+    45: "مه آلود",
+    48: "مه یخ زده",
+    51: "نم نم باران",
+    61: "باران ملایم",
+    63: "باران متوسط",
+    65: "باران شدید",
+    71: "برف ملایم",
+    80: "رگبار باران",
+    95: "رعد و برق"
+};
+const weatherIcons = {
+    0: "pics/Sun cloud.svg",
+    1: "pics/Sun cloud.svg",
+    2: "pics/Sun cloud mid rain.svg",
+    3: "pics/Cloud zap.svg",
+    45: "pics/Cloud mid rain.svg",
+    48: "pics/Cloud mid rain.svg",
+    51: "pics/Cloud little rain.svg",
+    61: "pics/Cloud little rain.svg",
+    63: "pics/Cloud mid rain.svg",
+    65: "pics/Cloud angled rain.svg",
+    71: "pics/Cloud mid rain.svg",
+    80: "pics/Cloud angled rain.svg",
+    95: "pics/Cloud zap.svg"
+};
+
+
+
+async function getWeather(city) {
+    try {
+        
+        loadingSpinner.style.display="block";
+
+        const response = await fetch(getWeatherUrl(city));
+        if (!response.ok) {
+            throw new Error("دریافت اطلاعات هواشناسی ناموفق بود");
+        }
+        const data = await response.json();
+
+        const forecastData = [];
+
+        for (let i = 1; i < 7; i++) {
+            forecastData.push({
+                date: data.daily.time[i],
+                weatherCode: data.daily.weather_code[i],
+                maxTemperature: data.daily.temperature_2m_max[i],
+                minTemperature: data.daily.temperature_2m_min[i]
+            });
+        }
+        displayforecast(forecastData);
+        console.log(forecastData);
+        currentWeather.temperature = `${data.current.temperature_2m}°`;
+
+        currentWeatherIcon.src =
+            weatherIcons[data.current.weather_code] || "pics/Sun cloud.svg";
+
+        currentWeather.description =
+            weatherDescriptions[data.current.weather_code] || "وضعیت نامشخص";
+
+        currentWeather.maxTemperature =
+            `${data.daily.temperature_2m_max[0]}° حداکثر`;
+
+        currentWeather.minTemperature =
+            `${data.daily.temperature_2m_min[0]}° حداقل`;
+        displayWeather(currentWeather);
+
+        console.log(data);
+    } catch (error) {
+        console.log("خطا در دریافت اطلاعات هواشناسی,error");
+    } finally {
+        loadingSpinner.style.display="none";
+    }
+}
+getWeather(citiesWeather.tehran);
+
+
+
 
 
 function displayforecast(forecastData) {
@@ -167,10 +280,10 @@ function displayforecast(forecastData) {
         maxLabel.textContent = "حداکثر";
 
 
-        min.textContent = item.min + "°";
-        max.textContent = item.max + "°";
-        day.textContent = item.day;
-        icon.src = item.iconUrl;
+        min.textContent = item.minTemperature + "°";
+        max.textContent = item.maxTemperature + "°";
+        day.textContent = item.date;
+        icon.src = weatherIcons[item.weatherCode] || "pics/Sun cloud.svg";
 
         mingroup.append(min, minLabel);
         maxgroup.append(max, maxLabel);
@@ -195,11 +308,11 @@ for (const cityItem of cityItems) {
         const selectedCity =
             citiesWeather[cityItem.dataset.city];
         console.log(selectedCity);
-        displayforecast(selectedCity.forecast);
-        citySearch.value =selectedCity.name;
+        getWeather(selectedCity);
+        citySearch.value = selectedCity.name;
         document.querySelector(".container").classList.remove("menu-open");
 
-        cityList.style.display ="none";
+        cityList.style.display = "none";
 
     });
 }
@@ -208,10 +321,10 @@ citySearch.addEventListener("click", function () {
     cityList.style.display = "block";
     document.querySelector(".container").classList.add("menu-open");
 
-    citySearch.value =
-        citiesWeather.tehran.name;
-        displayforecast(citiesWeather.tehran.forecast);
-    
+    // citySearch.value =
+    //     citiesWeather.tehran.name;
+    //     displayforecast(citiesWeather.tehran.forecast);
+
 
 });
 
