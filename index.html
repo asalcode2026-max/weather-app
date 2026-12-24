@@ -24,9 +24,23 @@
                         d="M20 10c0 4.993-5.539 10.193-7.399 11.799a1 1 0 0 1-1.202 0C9.539 20.193 4 14.993 4 10a8 8 0 0 1 16 0" />
                     <circle cx="12" cy="10" r="3" />
                 </svg>
-                <input type="search" id="city-search" placeholder="تهران.تهران">
+                <input 
+                type="search"
+                id="city-search"
+                placeholder="تهران,تهران"
+                autocomplete="off">
                 <div id="city-list">
                     <ul>
+                        <li data-city="tehran">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24"
+                                fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                                stroke-linejoin="round" class="lucide lucide-map-pin preview-icon">
+                                <path
+                                    d="M20 10c0 4.993-5.539 10.193-7.399 11.799a1 1 0 0 1-1.202 0C9.539 20.193 4 14.993 4 10a8 8 0 0 1 16 0" />
+                                <circle cx="12" cy="10" r="3" />
+                            </svg>
+                            <span>تهران,تهران</span>
+                        </li>
                         <li data-city="shiraz">
                             <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24"
                                 fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
@@ -70,26 +84,32 @@
                             <span>شیرود,مازندران</span>
 
                         </li>
+                        <li data-city="alborz">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24"
+                                fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                                stroke-linejoin="round" class="lucide lucide-map-pin preview-icon">
+                                <path
+                                    d="M20 10c0 4.993-5.539 10.193-7.399 11.799a1 1 0 0 1-1.202 0C9.539 20.193 4 14.993 4 10a8 8 0 0 1 16 0" />
+                                <circle cx="12" cy="10" r="3" />
+                            </svg>
+                            <span>البرز</span>
+
+                        </li>
 
                     </ul>
                 </div>
             </div>
 
-            <div class="date">
-                سه شنبه 10 آذر
-            </div>
+            <div class="date" id="current-date"></div>
         </header>
 
-        <div id="loading-spinner"
-        class="loading-spinner"></div>
+        <div id="loading-spinner"></div>
 
         <main class="container-weather">
             <section class="current-weather">
 
                 <div class="weather-icon">
-                    <img
-                     src="pics/Sun cloud angled rain.svg" alt="وضعیت هوا"
-                     id="current-weather-icon">
+                    <img src="pics/Sun cloud angled rain.svg" alt="وضعیت هوا" id="current-weather-icon">
                 </div>
 
                 <div class="temperature">
@@ -104,25 +124,27 @@
             </section>
 
             <div class="forecast-container">
-                <div class="predict-days">
+                <div id="forecast-list">
+                    <div class="predict-days">
 
-                    <span><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none"
-                            stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"
-                            class="lucide lucide-calendar-days preview-icon">
-                            <path d="M8 2v3" />
-                            <path d="M16 2v3" />
-                            <rect x="3" y="3" width="18" height="18" rx="2" />
-                            <path d="M3 9h18" />
-                            <path d="M8 13h.01" />
-                            <path d="M12 13h.01" />
-                            <path d="M16 13h.01" />
-                            <path d="M8 17h.01" />
-                            <path d="M12 17h.01" />
-                            <path d="M16 17h.01" />
-                        </svg>پیش بینی روز های آینده</span>
-                    <div></div>
+                        <span><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24"
+                                fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                                stroke-linejoin="round" class="lucide lucide-calendar-days preview-icon">
+                                <path d="M8 2v3" />
+                                <path d="M16 2v3" />
+                                <rect x="3" y="3" width="18" height="18" rx="2" />
+                                <path d="M3 9h18" />
+                                <path d="M8 13h.01" />
+                                <path d="M12 13h.01" />
+                                <path d="M16 13h.01" />
+                                <path d="M8 17h.01" />
+                                <path d="M12 17h.01" />
+                                <path d="M16 17h.01" />
+                            </svg>پیش بینی روز های آینده<span>
+
+                    </div>
+                    <div id="forecast-rows"></div>
                 </div>
-                <div id="forecast-list"></div>
             </div>
         </main>
     </div>

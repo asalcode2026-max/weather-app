@@ -26,8 +26,27 @@ const minTemperatureElement =
 const currentWeatherIcon =
     document.querySelector("#current-weather-icon");
 
-    const loadingSpinner =
+const loadingSpinner =
     document.querySelector("#loading-spinner");
+
+const currentDateElement =
+    document.querySelector("#current-date");
+
+function displayCurrentDate() {
+    const today = new Date();
+
+    const formattedDate = new Intl.DateTimeFormat("fa-IR", {
+        weekday: "long",
+        day: "numeric",
+        month: "long",
+        year: "numeric",
+        timeZone: "Asia/Tehran"
+    }).format(today);
+
+    currentDateElement.textContent = formattedDate;
+}
+displayCurrentDate();
+setInterval(displayCurrentDate, 60000);
 
 
 function displayWeather(weather) {
@@ -121,7 +140,7 @@ const shirazForecast = [
 ]
 
 const forecastList =
-    document.querySelector("#forecast-list");
+    document.querySelector("#forecast-rows");
 
 const citiesWeather = {
     tehran: {
@@ -150,12 +169,17 @@ const citiesWeather = {
         name: "شیرود",
         latitude: 36.84500,
         longitude: 50.78944,
+    },
+    alborz: {
+        name: "البرز",
+        latitude: 35.7942228,
+        longitude: 50.9686704,
     }
 };
 
 function getWeatherUrl(city) {
     const url =
-        `https://api.open-meteo.com/v1/forecast?latitude=${city.latitude}&longitude=${city.longitude}&current=temperature_2m,weather_code&daily=weather_code,temperature_2m_max,temperature_2m_min&forecast_days=7&timezone=auto`
+        `https://api.open-meteo.com/v1/forecast?latitude=${city.latitude}&longitude=${city.longitude}&current=temperature_2m,weather_code&daily=weather_code,temperature_2m_max,temperature_2m_min&forecast_days=8&timezone=Asia/Tehran`
 
     return url;
 }
@@ -187,16 +211,48 @@ const weatherIcons = {
     63: "pics/Cloud mid rain.svg",
     65: "pics/Cloud angled rain.svg",
     71: "pics/Cloud mid rain.svg",
+    73: "pics/cloud mid rain.svg",
     80: "pics/Cloud angled rain.svg",
+    85: "pics/cloud mid rain,svg",
     95: "pics/Cloud zap.svg"
+};
+
+const nightWeatherIcons = {
+    0: "pics/Moon cloud.svg",
+    1: "pics/Moon cloud.svg",
+    2: "pics/Moon cloud mid rain.svg",
+    3: "pics/Moon cloud zap.svg",
+    45: "pics/Moon cloud slow wind.svg",
+    48: "pics/Moon cloud slow wind.svg",
+    51: "pics/Moon cloud mid rain.svg",
+    61: "pics/Moon cloud mid rain.svg",
+    63: "pics/Moon cloud mid rain.svg",
+    65: "pics/Moon cloud angled rain.svg",
+    71: "pics/Moon cloud mid rain.svg",
+    73: "pics/moon cloud mid rain.svg",
+    80: "pics/Moon cloud angled rain.svg",
+    85: "pics/moon cloud laistone.svg",
+    95: "pics/Moon cloud zap.svg"
+};
+
+function getWeatherIcon(weatherCode) {
+    const isNight =
+        document.querySelector("body").classList.contains("night");
+
+    if (isNight) {
+        return nightWeatherIcons[weatherCode];
+    } else {
+        return weatherIcons[weatherCode];
+    }
 };
 
 
 
 async function getWeather(city) {
     try {
-        
-        loadingSpinner.style.display="block";
+
+        loadingSpinner.style.display = "flex";
+        document.querySelector(".container-weather").classList.add("loading");
 
         const response = await fetch(getWeatherUrl(city));
         if (!response.ok) {
@@ -206,7 +262,7 @@ async function getWeather(city) {
 
         const forecastData = [];
 
-        for (let i = 1; i < 7; i++) {
+        for (let i = 1; i < 8; i++) {
             forecastData.push({
                 date: data.daily.time[i],
                 weatherCode: data.daily.weather_code[i],
@@ -219,7 +275,7 @@ async function getWeather(city) {
         currentWeather.temperature = `${data.current.temperature_2m}°`;
 
         currentWeatherIcon.src =
-            weatherIcons[data.current.weather_code] || "pics/Sun cloud.svg";
+            getWeatherIcon(data.current.weather_code);
 
         currentWeather.description =
             weatherDescriptions[data.current.weather_code] || "وضعیت نامشخص";
@@ -235,7 +291,8 @@ async function getWeather(city) {
     } catch (error) {
         console.log("خطا در دریافت اطلاعات هواشناسی,error");
     } finally {
-        loadingSpinner.style.display="none";
+        loadingSpinner.style.display = "none";
+        document.querySelector(".container-weather").classList.remove("loading");
     }
 }
 getWeather(citiesWeather.tehran);
@@ -282,8 +339,14 @@ function displayforecast(forecastData) {
 
         min.textContent = item.minTemperature + "°";
         max.textContent = item.maxTemperature + "°";
-        day.textContent = item.date;
-        icon.src = weatherIcons[item.weatherCode] || "pics/Sun cloud.svg";
+        const date = new Date(item.date + "T12:00:00");
+        day.textContent = new
+            Intl.DateTimeFormat("fa-IR",
+                {
+                    weekday: "long",
+                    timeZone: "Asia/Tehran"
+                }).format(date);
+        icon.src = getWeatherIcon(item.weatherCode);
 
         mingroup.append(min, minLabel);
         maxgroup.append(max, maxLabel);
@@ -292,10 +355,11 @@ function displayforecast(forecastData) {
         forecastList.append(row);
     }
 }
-displayforecast(citiesWeather.tehran.forecast);
+
 
 const citySearch =
     document.querySelector("#city-search");
+citySearch.value = "";
 
 const cityList =
     document.querySelector("#city-list");
@@ -320,13 +384,47 @@ for (const cityItem of cityItems) {
 citySearch.addEventListener("click", function () {
     cityList.style.display = "block";
     document.querySelector(".container").classList.add("menu-open");
-
-    // citySearch.value =
-    //     citiesWeather.tehran.name;
-    //     displayforecast(citiesWeather.tehran.forecast);
-
-
 });
 
 
+// const now =new Date();
+// const currentHour =now.getHours();
 
+// const currentHour = Number(
+//     new Intl.DateTimeFormat("en-US", {
+//         timeZone: "Asia/Tehran",
+//         hour: "2-digit",
+//         hourCycle: "h23"
+//     }).format(new Date())
+// );
+
+// setTheme(currentHour);
+
+function setTheme(hour) {
+    const bodyElement =
+        document.querySelector("body");
+    if (hour >= 6 && hour < 18) {
+        bodyElement.classList.add("day");
+        bodyElement.classList.remove("night");
+    } else {
+        bodyElement.classList.add("night");
+        bodyElement.classList.remove("day");
+    }
+}
+
+function updateTheme() {
+    const currentHour = Number(
+        new Intl.DateTimeFormat("en-US", {
+            timeZone: "Asia/Tehran",
+            hour: "2-digit",
+            hourCycle: "h23"
+        }).format(new Date())
+    );
+
+    setTheme(currentHour);
+    console.log(currentHour);
+}
+
+updateTheme();
+
+setInterval(updateTheme, 60000);
